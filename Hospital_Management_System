@@ -1,0 +1,329 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Patient class
+class Patient {
+    int patientId;
+    String name;
+    int age;
+    String gender;
+    String phone;
+
+    Patient(int patientId, String name, int age, String gender, String phone) {
+        this.patientId = patientId;
+        this.name = name;
+        this.age = age;
+        this.gender = gender;
+        this.phone = phone;
+    }
+
+    void displayPatient() {
+        System.out.println("--------------------------------");
+        System.out.println("Patient ID : " + patientId);
+        System.out.println("Name       : " + name);
+        System.out.println("Age        : " + age);
+        System.out.println("Gender     : " + gender);
+        System.out.println("Phone      : " + phone);
+    }
+}
+
+// Doctor class
+class Doctor {
+    int doctorId;
+    String name;
+    String specialization;
+
+    Doctor(int doctorId, String name, String specialization) {
+        this.doctorId = doctorId;
+        this.name = name;
+        this.specialization = specialization;
+    }
+
+    void displayDoctor() {
+        System.out.println("--------------------------------");
+        System.out.println("Doctor ID      : " + doctorId);
+        System.out.println("Name           : " + name);
+        System.out.println("Specialization : " + specialization);
+    }
+}
+
+// Appointment class
+class Appointment {
+    int appointmentId;
+    int patientId;
+    int doctorId;
+    String date;
+
+    Appointment(int appointmentId, int patientId, int doctorId, String date) {
+        this.appointmentId = appointmentId;
+        this.patientId = patientId;
+        this.doctorId = doctorId;
+        this.date = date;
+    }
+
+    void displayAppointment() {
+        System.out.println("--------------------------------");
+        System.out.println("Appointment ID : " + appointmentId);
+        System.out.println("Patient ID     : " + patientId);
+        System.out.println("Doctor ID      : " + doctorId);
+        System.out.println("Date           : " + date);
+    }
+}
+
+// Main class
+public class Main {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static ArrayList<Patient> patients = new ArrayList<>();
+    static ArrayList<Doctor> doctors = new ArrayList<>();
+    static ArrayList<Appointment> appointments = new ArrayList<>();
+
+    static int patientId = 1;
+    static int doctorId = 1;
+    static int appointmentId = 1;
+
+    public static void main(String[] args) {
+
+        while (true) {
+
+            System.out.println("\n=================================");
+            System.out.println("    HOSPITAL MANAGEMENT SYSTEM");
+            System.out.println("=================================");
+            System.out.println("1. Add Patient");
+            System.out.println("2. View Patients");
+            System.out.println("3. Search Patient");
+            System.out.println("4. Add Doctor");
+            System.out.println("5. View Doctors");
+            System.out.println("6. Book Appointment");
+            System.out.println("7. View Appointments");
+            System.out.println("8. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    addPatient();
+                    break;
+
+                case 2:
+                    viewPatients();
+                    break;
+
+                case 3:
+                    searchPatient();
+                    break;
+
+                case 4:
+                    addDoctor();
+                    break;
+
+                case 5:
+                    viewDoctors();
+                    break;
+
+                case 6:
+                    bookAppointment();
+                    break;
+
+                case 7:
+                    viewAppointments();
+                    break;
+
+                case 8:
+                    System.out.println("Thank you for using the Hospital Management System!");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        }
+    }
+
+    // Add Patient
+    static void addPatient() {
+
+        System.out.println("\n===== ADD PATIENT =====");
+
+        System.out.print("Enter patient name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter age: ");
+        int age = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter gender: ");
+        String gender = sc.nextLine();
+
+        System.out.print("Enter phone number: ");
+        String phone = sc.nextLine();
+
+        Patient p = new Patient(patientId, name, age, gender, phone);
+
+        patients.add(p);
+
+        System.out.println("Patient added successfully!");
+        System.out.println("Patient ID: " + patientId);
+
+        patientId++;
+    }
+
+    // View Patients
+    static void viewPatients() {
+
+        System.out.println("\n===== ALL PATIENTS =====");
+
+        if (patients.size() == 0) {
+            System.out.println("No patients found.");
+            return;
+        }
+
+        for (Patient p : patients) {
+            p.displayPatient();
+        }
+    }
+
+    // Search Patient
+    static void searchPatient() {
+
+        System.out.println("\n===== SEARCH PATIENT =====");
+
+        System.out.print("Enter patient ID: ");
+        int id = sc.nextInt();
+
+        boolean found = false;
+
+        for (Patient p : patients) {
+
+            if (p.patientId == id) {
+                p.displayPatient();
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Patient not found.");
+        }
+    }
+
+    // Add Doctor
+    static void addDoctor() {
+
+        System.out.println("\n===== ADD DOCTOR =====");
+
+        System.out.print("Enter doctor name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter specialization: ");
+        String specialization = sc.nextLine();
+
+        Doctor d = new Doctor(doctorId, name, specialization);
+
+        doctors.add(d);
+
+        System.out.println("Doctor added successfully!");
+        System.out.println("Doctor ID: " + doctorId);
+
+        doctorId++;
+    }
+
+    // View Doctors
+    static void viewDoctors() {
+
+        System.out.println("\n===== ALL DOCTORS =====");
+
+        if (doctors.size() == 0) {
+            System.out.println("No doctors found.");
+            return;
+        }
+
+        for (Doctor d : doctors) {
+            d.displayDoctor();
+        }
+    }
+
+    // Book Appointment
+    static void bookAppointment() {
+
+        System.out.println("\n===== BOOK APPOINTMENT =====");
+
+        if (patients.size() == 0) {
+            System.out.println("Please add a patient first.");
+            return;
+        }
+
+        if (doctors.size() == 0) {
+            System.out.println("Please add a doctor first.");
+            return;
+        }
+
+        System.out.print("Enter patient ID: ");
+        int pId = sc.nextInt();
+
+        boolean patientFound = false;
+
+        for (Patient p : patients) {
+
+            if (p.patientId == pId) {
+                patientFound = true;
+                break;
+            }
+        }
+
+        if (!patientFound) {
+            System.out.println("Patient not found.");
+            return;
+        }
+
+        System.out.print("Enter doctor ID: ");
+        int dId = sc.nextInt();
+        sc.nextLine();
+
+        boolean doctorFound = false;
+
+        for (Doctor d : doctors) {
+
+            if (d.doctorId == dId) {
+                doctorFound = true;
+                break;
+            }
+        }
+
+        if (!doctorFound) {
+            System.out.println("Doctor not found.");
+            return;
+        }
+
+        System.out.print("Enter appointment date: ");
+        String date = sc.nextLine();
+
+        Appointment a =
+                new Appointment(appointmentId, pId, dId, date);
+
+        appointments.add(a);
+
+        System.out.println("Appointment booked successfully!");
+        System.out.println("Appointment ID: " + appointmentId);
+
+        appointmentId++;
+    }
+
+    // View Appointments
+    static void viewAppointments() {
+
+        System.out.println("\n===== ALL APPOINTMENTS =====");
+
+        if (appointments.size() == 0) {
+            System.out.println("No appointments found.");
+            return;
+        }
+
+        for (Appointment a : appointments) {
+            a.displayAppointment();
+        }
+    }
+}
